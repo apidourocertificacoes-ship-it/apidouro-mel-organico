@@ -138,7 +138,7 @@ p{margin:0}
 .band{padding:clamp(52px,7vw,96px) 0}
 .eyebrow{font-family:var(--font-geist-sans),sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--mel-600);line-height:1.4}
 
-.top{position:sticky;top:0;z-index:5;background:var(--background-elevated);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.top{position:sticky;top:0;z-index:5;background:var(--background);border-bottom:1px solid var(--border)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
 .logo{display:block;height:52px;width:auto}
 
@@ -151,13 +151,14 @@ p{margin:0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
 .hero h1{margin-top:14px}
 .hero h1 em{font-style:normal;color:var(--mel-600)}
-.hero p.sub{font-size:1.125rem;margin:20px 0 28px;max-width:34em;color:var(--foreground-muted)}
+.hero p.sub{text-wrap:pretty;font-size:1.125rem;margin:20px 0 28px;max-width:34em;color:var(--foreground-muted)}
 .hero .nota{font-size:14px;margin-top:14px;color:var(--foreground-subtle)}
-.mapa{position:relative;margin:0;border-radius:var(--radius-xl);border:1px solid var(--border);box-shadow:var(--shadow-xl);overflow:hidden;aspect-ratio:928/855;background:var(--surface)}
+.mapa{position:relative;margin:0;border-radius:var(--radius-xl);border:1px solid var(--border);box-shadow:var(--shadow-xl);overflow:hidden;background:var(--surface)}
+.quadro{position:relative;aspect-ratio:800/737}
 .mapa img{display:block;width:100%;height:100%;object-fit:cover}
 .chip{position:absolute;font:600 13px var(--font-geist-sans),sans-serif;padding:4px 10px;border-radius:var(--radius-sm);white-space:nowrap}
 .chip-apiario{left:51%;top:53.5%;transform:translateX(-50%);background:var(--midia-fundo);color:var(--preto);box-shadow:var(--shadow-md)}
-.mapa figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:28px 16px 12px;background:linear-gradient(to top,color-mix(in oklch,var(--background) 88%,transparent),transparent);color:var(--foreground);font-size:13px;font-weight:500}
+.mapa figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 16px;background:var(--surface);border-top:1px solid var(--border);color:var(--foreground);font-size:13px;font-weight:500}
 .mapa figcaption span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .mapa figcaption i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px var(--background)}
 .mapa figcaption small{margin-left:auto;font-size:12px;color:var(--foreground-muted)}
@@ -246,6 +247,31 @@ footer{font-size:13px;color:var(--foreground-muted);border-top:1px solid var(--b
 footer .wrap{padding-top:22px;padding-bottom:22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 footer .logo{height:40px}
 
+/* Movimento (design system: sutil, só transform e opacity, sem bouncy; a cascata roda uma única vez) */
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pulso{0%{opacity:.9;transform:scale(.4)}70%,100%{opacity:0;transform:scale(2.6)}}
+.hero .wrap>div>*{animation:entra .6s var(--ease-out-expo) both}
+.hero .wrap>div>:nth-child(2){animation-delay:.08s}
+.hero .wrap>div>:nth-child(3){animation-delay:.16s}
+.hero .wrap>div>:nth-child(4){animation-delay:.24s}
+.hero .wrap>div>:nth-child(5){animation-delay:.32s}
+.hero .wrap>div>:nth-child(6){animation-delay:.4s}
+.mapa{animation:entra .9s .15s var(--ease-out-expo) both}
+.pulso{position:absolute;left:51.1%;top:51.6%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2px solid oklch(0.85 0.1 70);opacity:0;pointer-events:none;animation:pulso 2.8s var(--ease-out-expo) 1.4s infinite}
+.js .rev{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease-out-expo),transform .6s var(--ease-out-expo);transition-delay:calc(var(--i,0)*70ms)}
+.js .rev.vis{opacity:1;transform:none}
+.top{transition:box-shadow .2s var(--ease-standard)}
+.top.rolou{box-shadow:var(--shadow-md)}
+.sucesso:not([hidden]) .ok{animation:entra .5s var(--ease-out-expo) both}
+.sucesso:not([hidden]) h3,.sucesso:not([hidden]) p,.sucesso:not([hidden]) .btn{animation:entra .5s .12s var(--ease-out-expo) both}
+@media(hover:hover){
+  .card,.numero,.lista li{transition:transform .2s var(--ease-standard),box-shadow .2s var(--ease-standard)}
+  .card:hover,.numero:hover,.lista li:hover{transform:translateY(-3px)}
+  .card:hover,.numero:hover{box-shadow:var(--shadow-lg),var(--highlight-top)}
+  .btn:active{transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){.js .rev{opacity:1;transform:none}.pulso{display:none}}
+
 /* Faixa de confiança no topo (hero) */
 .confianca{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:12px 28px;padding-top:22px;border-top:1px solid var(--border)}
 .confianca li{display:flex;flex-direction:column;gap:2px}
@@ -258,7 +284,7 @@ footer .logo{height:40px}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 
 /* Barra fixa de cadastro: só no celular, some quando o formulário ou o rodapé aparece */
-.barra-fixa{display:none;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px max(5vw,18px) calc(10px + env(safe-area-inset-bottom));background:var(--background-elevated);backdrop-filter:blur(8px);border-top:1px solid var(--border);transform:translateY(100%);visibility:hidden;transition:transform .25s var(--ease-out-expo),visibility 0s linear .25s}
+.barra-fixa{display:none;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px max(5vw,18px) calc(10px + env(safe-area-inset-bottom));background:var(--background);border-top:1px solid var(--border);transform:translateY(100%);visibility:hidden;transition:transform .25s var(--ease-out-expo),visibility 0s linear .25s}
 .barra-fixa.visivel{transform:none;visibility:visible;transition-delay:0s}
 .barra-fixa .btn{width:100%}
 
@@ -326,7 +352,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
       <li>quantidade de apiários e de colmeias;</li>
       <li>se você já tem projeto orgânico com outra empresa;</li>
       <li>nome e WhatsApp de outro apicultor, se você quiser indicar alguém (opcional);</li>
-      <li>data e hora do envio e a origem do cadastro (esta página).</li>
+      <li>data e hora do envio e a origem do cadastro: esta página e, quando houver, o vídeo ou post em que você clicou no link.</li>
     </ul>
     <p>Esta página não usa cookies de publicidade nem ferramentas de rastreamento. O serviço de hospedagem pode registrar dados técnicos de acesso, como o endereço IP, para manter o site seguro e funcionando.</p>
 

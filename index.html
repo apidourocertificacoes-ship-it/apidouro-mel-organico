@@ -150,7 +150,7 @@ p{margin:0}
 .band{padding:clamp(52px,7vw,96px) 0}
 .eyebrow{font-family:var(--font-geist-sans),sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--mel-600);line-height:1.4}
 
-.top{position:sticky;top:0;z-index:5;background:var(--background-elevated);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.top{position:sticky;top:0;z-index:5;background:var(--background);border-bottom:1px solid var(--border)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
 .logo{display:block;height:52px;width:auto}
 
@@ -163,13 +163,14 @@ p{margin:0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
 .hero h1{margin-top:14px}
 .hero h1 em{font-style:normal;color:var(--mel-600)}
-.hero p.sub{font-size:1.125rem;margin:20px 0 28px;max-width:34em;color:var(--foreground-muted)}
+.hero p.sub{text-wrap:pretty;font-size:1.125rem;margin:20px 0 28px;max-width:34em;color:var(--foreground-muted)}
 .hero .nota{font-size:14px;margin-top:14px;color:var(--foreground-subtle)}
-.mapa{position:relative;margin:0;border-radius:var(--radius-xl);border:1px solid var(--border);box-shadow:var(--shadow-xl);overflow:hidden;aspect-ratio:928/855;background:var(--surface)}
+.mapa{position:relative;margin:0;border-radius:var(--radius-xl);border:1px solid var(--border);box-shadow:var(--shadow-xl);overflow:hidden;background:var(--surface)}
+.quadro{position:relative;aspect-ratio:800/737}
 .mapa img{display:block;width:100%;height:100%;object-fit:cover}
 .chip{position:absolute;font:600 13px var(--font-geist-sans),sans-serif;padding:4px 10px;border-radius:var(--radius-sm);white-space:nowrap}
 .chip-apiario{left:51%;top:53.5%;transform:translateX(-50%);background:var(--midia-fundo);color:var(--preto);box-shadow:var(--shadow-md)}
-.mapa figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:28px 16px 12px;background:linear-gradient(to top,color-mix(in oklch,var(--background) 88%,transparent),transparent);color:var(--foreground);font-size:13px;font-weight:500}
+.mapa figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 16px;background:var(--surface);border-top:1px solid var(--border);color:var(--foreground);font-size:13px;font-weight:500}
 .mapa figcaption span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .mapa figcaption i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px var(--background)}
 .mapa figcaption small{margin-left:auto;font-size:12px;color:var(--foreground-muted)}
@@ -187,6 +188,10 @@ p{margin:0}
 .icone{width:46px;height:46px;border-radius:var(--radius-md);display:grid;place-items:center;margin-bottom:16px;background:var(--ambar-100);color:var(--mel-600)}
 .beneficios .card:first-child .icone{width:56px;height:56px;margin-bottom:auto}
 .beneficios .card:first-child .icone + h3{margin-top:48px}
+.beneficios .card:first-child .itens-titulo{max-width:none;margin-top:22px;padding-top:18px;border-top:1px solid var(--border);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--foreground-subtle)}
+.itens{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px 20px}
+.itens li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--foreground)}
+.itens svg{flex:none;width:18px;height:18px;color:var(--mel-600)}
 .icone svg{width:24px;height:24px}
 
 .atlas .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
@@ -295,7 +300,7 @@ footer .logo{height:40px}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 
 /* Barra fixa de cadastro: só no celular, some quando o formulário ou o rodapé aparece */
-.barra-fixa{display:none;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px max(5vw,18px) calc(10px + env(safe-area-inset-bottom));background:var(--background-elevated);backdrop-filter:blur(8px);border-top:1px solid var(--border);transform:translateY(100%);visibility:hidden;transition:transform .25s var(--ease-out-expo),visibility 0s linear .25s}
+.barra-fixa{display:none;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px max(5vw,18px) calc(10px + env(safe-area-inset-bottom));background:var(--background);border-top:1px solid var(--border);transform:translateY(100%);visibility:hidden;transition:transform .25s var(--ease-out-expo),visibility 0s linear .25s}
 .barra-fixa.visivel{transform:none;visibility:visible;transition-delay:0s}
 .barra-fixa .btn{width:100%}
 
@@ -342,7 +347,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
       <p class="sub">Entre no projeto de mel orgânico da Apidouro: certificação sem custo, relatório ApiAtlas de brinde e o seu mel vendido por um valor maior, com pagamento à vista.</p>
       <a class="btn js-form" href="#">Fazer meu cadastro
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-      <p class="nota">Cadastro em menos de 2 minutos. No final, você entra no grupo do projeto no WhatsApp.</p>
+      <p class="nota">Cadastro em menos de 2 minutos. No final, você recebe o convite para o grupo do projeto no WhatsApp.</p>
       <ul class="confianca" aria-label="A Apidouro em números">
         <li><strong>1985</strong><span>ano de fundação</span></li>
         <li><strong class="conta">+600</strong><span>apicultores parceiros</span></li>
@@ -350,9 +355,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
       </ul>
     </div>
     <figure class="mapa">
+      <div class="quadro">
       <img src="img/mapa.jpg" alt="Imagem de satélite de um apiário com os raios de análise de 3 km e 6 km do relatório ApiAtlas" width="800" height="737" fetchpriority="high">
       <span class="pulso" aria-hidden="true"></span>
       <span class="chip chip-apiario">Apiário</span>
+      </div>
       <figcaption>
         <span><i style="background:#ffff00"></i>Raio de 3 km</span>
         <span><i style="background:#e60000"></i>Raio de 6 km</span>
@@ -371,6 +378,12 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
         <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
         <h3>Certificação sem custo</h3>
         <p>O custo da certificação orgânica fica com a Apidouro. A papelada também.</p>
+        <p class="itens-titulo">Fica por conta da Apidouro</p>
+        <ul class="itens">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Taxa da certificadora</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Papelada</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Visitas</li>
+        </ul>
       </div>
       <div class="card">
         <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="3"/></svg></div>
@@ -485,7 +498,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 
         <div class="oculto" aria-hidden="true"><label>Site <input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
 
-        <label class="aceite"><input type="checkbox" id="f-lgpd" name="autorizacao" required> Autorizo a Apidouro a usar os meus dados para entrar em contato sobre o projeto de mel orgânico, conforme a <a href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</label>
+        <label class="aceite"><input type="checkbox" id="f-lgpd" name="autorizacao" required><span>Autorizo a Apidouro a usar os meus dados para entrar em contato sobre o projeto de mel orgânico, conforme a <a href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
 
         <button type="submit" class="btn" id="f-enviar">Enviar cadastro
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
@@ -527,6 +540,15 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   const enviar = document.getElementById('f-enviar');
   const sucesso = document.getElementById('f-sucesso');
   document.getElementById('f-zap').href = LINK_GRUPO_WHATSAPP;
+
+  // origem do cadastro: lê ?origem=nome-do-video (ou utm_source/utm_campaign/utm_content) e guarda na sessão
+  const origemDoLink = () => {
+    const p = new URLSearchParams(location.search);
+    const o = (p.get('origem') || [p.get('utm_source'), p.get('utm_campaign'), p.get('utm_content')].filter(Boolean).join(' / ')).trim().slice(0, 80);
+    try { if (o) sessionStorage.setItem('origem', o); else return 'Landing page' + (sessionStorage.getItem('origem') ? ' · ' + sessionStorage.getItem('origem') : ''); } catch (e) {}
+    return o ? 'Landing page · ' + o : 'Landing page';
+  };
+  origemDoLink();
 
   // todos os botões de cadastro levam ao formulário
   for (const a of document.querySelectorAll('.js-form')) a.href = '#cadastro';
@@ -583,9 +605,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     const contar = el => {
       const m = el.textContent.trim().match(/^(\D*)(\d+)(\D*)$/); if (!m) return;
       const pre = m[1], alvo = +m[2], suf = m[3];
-      el.textContent = pre + '0' + suf;
       const ioN = new IntersectionObserver(es => {
-        if (!es[0].isIntersecting) return; ioN.disconnect();
+        if (!es[0].isIntersecting) return; ioN.disconnect(); el.textContent = pre + '0' + suf;
         const t0 = performance.now(), dur = 1100;
         const passo = t => { const p = Math.min(1, (t - t0) / dur); el.textContent = pre + Math.round(alvo * (1 - Math.pow(1 - p, 4))) + suf; if (p < 1) requestAnimationFrame(passo); };
         requestAnimationFrame(passo);
@@ -616,7 +637,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
       indicadoWhatsapp: (f.get('indicadoWhatsapp') || '').trim(),
       autorizacao: document.getElementById('f-lgpd').checked,
       site: f.get('site') || '',
-      origem: 'Landing page'
+      origem: origemDoLink()
     };
 
     const faltando = [];
