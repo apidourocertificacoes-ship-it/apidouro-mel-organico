@@ -225,7 +225,7 @@ p{margin:0}
 .passos h3{text-transform:uppercase;font-size:1.3125rem;font-weight:800;letter-spacing:.01em;line-height:1.25}
 .passos p{max-width:28em;margin-top:12px;color:var(--foreground-muted);font-size:1.0625rem;line-height:1.55;text-wrap:balance}
 
-/* Formulário em 3 passos */
+/* Formulário em 4 passos */
 .final{background:radial-gradient(100% 120% at 20% 0%,var(--cera-100) 0%,var(--background) 70%);scroll-margin-top:68px}
 .cab{text-align:center;margin-bottom:28px}
 .cab h2{margin-top:12px}
@@ -233,7 +233,7 @@ p{margin:0}
 .form{border-radius:var(--radius-xl);padding:clamp(20px,4vw,32px);box-shadow:var(--shadow-xl),var(--highlight-top);scroll-margin-top:84px}
 .progresso{margin-bottom:22px}
 .progresso p{font-size:13px;font-weight:600;color:var(--foreground-muted);margin-bottom:8px}
-.barras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.barras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .barras i{height:6px;border-radius:var(--radius-sm);background:var(--prata-200)}
 .barras i.feito{background:var(--primary)}
 .form fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -526,7 +526,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
       </div>
       <a class="btn js-form" href="#cadastro">Fazer meu cadastro
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-      <p class="nota">São 3 passos curtos, em menos de 2 minutos.</p>
+      <p class="nota">São 4 passos curtos, em menos de 2 minutos.</p>
       <ul class="confianca" aria-label="A Apidouro em números">
         <li><strong>1985</strong><span>fundação da Apidouro</span></li>
         <li><strong class="conta">+180 mil</strong><span>colmeias certificadas</span></li>
@@ -559,7 +559,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
       <li>
         <svg class="ilus" aria-hidden="true"><use href="#il-cadastro"/></svg>
         <div class="tit"><h3>Faça o seu cadastro</h3></div>
-        <p>Preencha o formulário desta página com seus dados, apiários e colmeias. São 3 passos, em menos de 2 minutos.</p>
+        <p>Preencha o formulário desta página com seus dados, apiários e colmeias. São 4 passos, em menos de 2 minutos.</p>
       </li>
       <li>
         <svg class="ilus" aria-hidden="true"><use href="#il-grupo"/></svg>
@@ -597,8 +597,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     <div class="form claro">
       <form id="form-cadastro" novalidate>
         <div class="progresso">
-          <p id="f-passo" aria-live="polite">Passo 1 de 3</p>
-          <div class="barras" aria-hidden="true"><i class="feito"></i><i></i><i></i></div>
+          <p id="f-passo" aria-live="polite">Passo 1 de 4</p>
+          <div class="barras" aria-hidden="true"><i class="feito"></i><i></i><i></i><i></i></div>
         </div>
 
         <fieldset class="passo">
@@ -614,13 +614,24 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
         </fieldset>
 
         <fieldset class="passo" hidden>
-          <legend tabindex="-1">Sua produção</legend>
+          <legend tabindex="-1">Onde você está</legend>
           <div class="campo"><label for="f-cidade">Cidade</label><input type="text" id="f-cidade" name="cidade" autocomplete="address-level2" required></div>
           <div class="campo"><label for="f-uf">Estado</label>
             <select id="f-uf" name="estado" autocomplete="address-level1" required>
               <option value="">Selecione</option>
               <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option>
             </select></div>
+          <div class="campo todo"><label for="f-end">Endereço</label><input type="text" id="f-end" name="endereco" autocomplete="street-address" placeholder="Rua, número, bairro ou zona rural" required></div>
+          <p class="erro-msg todo" role="alert"></p>
+          <div class="acoes todo">
+            <button type="button" class="btn sec voltar-passo">Voltar</button>
+            <button type="submit" class="btn">Próximo
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="passo" hidden>
+          <legend tabindex="-1">Sua produção</legend>
           <div class="campo"><label for="f-api">Quantos apiários?</label><input type="number" id="f-api" name="apiarios" inputmode="numeric" min="1" step="1" required></div>
           <div class="campo"><label for="f-col">Quantas colmeias?</label><input type="number" id="f-col" name="colmeias" inputmode="numeric" min="1" step="1" required></div>
           <div class="campo todo"><span class="lbl" id="l-org">Já tem projeto Orgânico com outra empresa?</span>
@@ -804,7 +815,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     document.querySelectorAll('.conta').forEach(contar);
   }
 
-  // ---------- formulário em 3 passos ----------
+  // ---------- formulário em 4 passos ----------
   const passos = [...form.querySelectorAll('fieldset.passo')];
   const barras = [...form.querySelectorAll('.barras i')];
   const rotulo = document.getElementById('f-passo');
@@ -825,7 +836,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     const t = k => (f.get(k) || '').trim();
     return {
       nome: t('nome'), whatsapp: t('whatsapp'), cidade: t('cidade'), estado: t('estado'),
-      apiarios: t('apiarios'), colmeias: t('colmeias'), organico: t('organico'),
+      endereco: t('endereco'), apiarios: t('apiarios'), colmeias: t('colmeias'), organico: t('organico'),
       indicadoNome: t('indicadoNome'), indicadoWhatsapp: t('indicadoWhatsapp'),
       autorizacao: document.getElementById('f-lgpd').checked, site: t('site')
     };
@@ -841,6 +852,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     } else if (n === 1) {
       if (!d.cidade) marca('f-cidade', 'cidade');
       if (!d.estado) marca('f-uf', 'estado');
+      if (!d.endereco) marca('f-end', 'endereço');
+    } else if (n === 2) {
       if (!(Number(d.apiarios) >= 1)) marca('f-api', 'número de apiários');
       if (!(Number(d.colmeias) >= 1)) marca('f-col', 'número de colmeias');
       if (!d.organico) lista.push('se já tem projeto Orgânico');
@@ -902,8 +915,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
       const r = await fetch(URL_APP_WEB, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        // "endereco" não é mais perguntado; a planilha continua com a coluna
-        body: JSON.stringify({ etapa: 'completo', id: idCadastro, ...d, endereco: 'Não informado', origem: origemDoLink() })
+
+        body: JSON.stringify({ etapa: 'completo', id: idCadastro, ...d, origem: origemDoLink() })
       });
       const j = await r.json();
       if (!j.ok) throw new Error(j.erro || 'erro');
