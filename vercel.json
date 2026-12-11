@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/painel", "destination": "https://script.google.com/macros/s/AKfycbzmu4gA0Tlpj_U8QjwLLEI-qLMPg9BELm0MaPBr5YEGJM7Ae0AvZXzLiyoGMQZqZXs/exec", "permanent": false },
+    { "source": "/painel/", "destination": "https://script.google.com/macros/s/AKfycbzmu4gA0Tlpj_U8QjwLLEI-qLMPg9BELm0MaPBr5YEGJM7Ae0AvZXzLiyoGMQZqZXs/exec", "permanent": false }
+  ]
+}
