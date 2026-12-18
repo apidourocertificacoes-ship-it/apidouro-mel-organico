@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venda o seu mel por um valor maior | Apidouro</title>
+<meta name="description" content="Projeto de mel Orgânico da Apidouro: certificação sem custo, relatório ApiAtlas dos seus apiários de brinde e pagamento à vista. Faça o seu cadastro.">
+<meta name="theme-color" content="#1b1410">
+<link rel="icon" type="image/png" sizes="64x64" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Apidouro">
+<meta property="og:url" content="https://apidouro-mel-organico.vercel.app/cadastro/">
+<meta property="og:title" content="Venda o seu mel por um valor maior | Apidouro">
+<meta property="og:description" content="Certificação Orgânica sem custo, relatório ApiAtlas de brinde e pagamento à vista. Faça o seu cadastro no projeto de mel Orgânico da Apidouro.">
+<meta property="og:image" content="https://apidouro-mel-organico.vercel.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="../fonts/hanken-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Design System Apidouro, camada "mel profundo" (APIDOURO-DESIGN-SYSTEM-DASHBOARD.md).
+   Tokens copiados sem alteração. Fontes locais em fonts/ (licença OFL nos .txt ao lado). */
+@font-face{font-family:"Geist";src:url("../fonts/geist-latin-wght.woff2") format("woff2-variations");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("../fonts/geist-mono-latin-wght.woff2") format("woff2-variations");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url("../fonts/hanken-grotesk-latin-wght.woff2") format("woff2-variations");font-weight:100 900;font-display:swap}
+
+/* .claro devolve o tema claro dentro de uma seção escura (cartão do formulário) */
+:root,.claro{
+  --carmim-500: oklch(0.52 0.165 30);
+  --carmim-600: oklch(0.46 0.165 30);
+  --carmim-700: oklch(0.40 0.16 30);
+  --alerta-700: oklch(0.40 0.16 30);
+  --alerta-100: oklch(0.95 0.045 30);
+  --prata-100: oklch(0.97 0 0);
+  --prata-200: oklch(0.93 0 0);
+  --prata-300: oklch(0.86 0 0);
+  --prata-400: oklch(0.78 0 0);
+  --prata-500: oklch(0.7 0 0);
+  --prata-600: oklch(0.55 0 0);
+  --prata-700: oklch(0.45 0 0);
+  --prata-800: oklch(0.3 0 0);
+  --prata-900: oklch(0.18 0 0);
+  --preto: oklch(0.12 0 0);
+  --cera-50: oklch(0.985 0.010 78);
+  --cera-100: oklch(0.965 0.014 76);
+  --cera-200: oklch(0.925 0.020 74);
+  --mel-400: oklch(0.66 0.105 68);
+  --mel-500: oklch(0.585 0.105 66);
+  --mel-600: oklch(0.50 0.098 62);
+  --mel-900: oklch(0.24 0.055 58);
+  --folha-100: oklch(0.95 0.035 150);
+  --folha-600: oklch(0.50 0.115 150);
+  --folha-700: oklch(0.43 0.105 150);
+  --ambar-100: oklch(0.93 0.028 72);
+  --ambar-700: oklch(0.46 0.092 60);
+  --lago-100: oklch(0.95 0.030 220);
+  --lago-600: oklch(0.52 0.105 220);
+  --lago-700: oklch(0.44 0.110 220);
+  --background: var(--cera-50);
+  --background-elevated: oklch(1 0 0 / 0.7);
+  --surface: oklch(1 0 0);
+  --foreground: var(--preto);
+  --foreground-muted: var(--prata-700);
+  --foreground-subtle: oklch(0.52 0 0);
+  --border: var(--prata-300);
+  --border-strong: var(--prata-400);
+  --ring: var(--carmim-500);
+  --primary: var(--carmim-500);
+  --primary-hover: var(--carmim-600);
+  --primary-foreground: oklch(0.99 0.005 80);
+  --status-aprovado-fg: var(--folha-700);
+  --status-aprovado-bg: var(--folha-100);
+  --status-reprovado-fg: var(--alerta-700);
+  --status-reprovado-bg: var(--alerta-100);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --shadow-sm: 0 1px 2px oklch(0.20 0.02 70 / 0.06), 0 1px 1px oklch(0.20 0.02 70 / 0.04);
+  --shadow-md: 0 2px 4px oklch(0.20 0.02 70 / 0.05), 0 6px 14px oklch(0.20 0.02 70 / 0.07);
+  --shadow-lg: 0 2px 4px oklch(0.20 0.02 70 / 0.05), 0 8px 20px oklch(0.20 0.02 70 / 0.08), 0 18px 40px oklch(0.20 0.02 70 / 0.10);
+  --shadow-xl: 0 2px 6px oklch(0.20 0.02 70 / 0.06), 0 12px 28px oklch(0.20 0.02 70 / 0.10), 0 30px 64px oklch(0.20 0.02 70 / 0.14);
+  --highlight-top: inset 0 1px 0 oklch(1 0 0 / 0.55);
+  --midia-fundo: oklch(1 0 0);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --font-geist-sans: "Geist";
+  --font-geist-mono: "Geist Mono";
+  --font-hanken: "Hanken Grotesk";
+}
+.dark{
+  --background: oklch(0.15 0.012 65);
+  --background-elevated: oklch(0.20 0.012 65 / 0.9);
+  --surface: oklch(0.21 0.014 65);
+  --foreground: oklch(0.97 0.005 80);
+  --foreground-muted: oklch(0.86 0 0);
+  --foreground-subtle: oklch(0.72 0 0);
+  --border: oklch(0.32 0.014 65);
+  --border-strong: oklch(0.45 0.012 65);
+  --cera-50: oklch(0.15 0.012 65);
+  --cera-100: oklch(0.22 0.014 65);
+  --cera-200: oklch(0.28 0.016 65);
+  --prata-100: oklch(0.22 0 0);
+  --prata-200: oklch(0.28 0 0);
+  --prata-300: oklch(0.38 0 0);
+  --prata-400: oklch(0.45 0 0);
+  --prata-500: oklch(0.60 0 0);
+  --prata-600: oklch(0.72 0 0);
+  --prata-700: oklch(0.80 0 0);
+  --prata-800: oklch(0.88 0 0);
+  --prata-900: oklch(0.95 0 0);
+  --folha-100: oklch(0.30 0.09 145);
+  --alerta-100: oklch(0.30 0.11 25);
+  --folha-700: oklch(0.82 0.15 150);
+  --alerta-700: oklch(0.78 0.17 30);
+  --ambar-700: oklch(0.82 0.115 68);
+  --lago-700: oklch(0.80 0.13 220);
+  --mel-400: oklch(0.74 0.115 70);
+  --mel-500: oklch(0.66 0.115 68);
+  --mel-600: oklch(0.78 0.110 72);
+  --ambar-100: oklch(0.31 0.060 66);
+  --lago-100: oklch(0.31 0.075 220);
+  --carmim-500: oklch(0.55 0.185 30);
+  --carmim-600: oklch(0.49 0.18 30);
+  --carmim-700: oklch(0.44 0.175 30);
+  --shadow-sm: 0 1px 2px oklch(0.05 0.015 65 / 0.4);
+  --shadow-md: 0 2px 6px oklch(0.05 0.015 65 / 0.4), 0 8px 18px oklch(0.05 0.015 65 / 0.45);
+  --shadow-lg: 0 2px 6px oklch(0.05 0.015 65 / 0.4), 0 10px 24px oklch(0.05 0.015 65 / 0.5), 0 22px 48px oklch(0.05 0.015 65 / 0.55);
+  --shadow-xl: 0 4px 10px oklch(0.05 0.015 65 / 0.45), 0 16px 36px oklch(0.05 0.015 65 / 0.55), 0 36px 72px oklch(0.05 0.015 65 / 0.6);
+  --highlight-top: inset 0 1px 0 oklch(1 0 0 / 0.12);
+  background:var(--background);color:var(--foreground);
+}
+.claro{background:var(--background);color:var(--foreground)}
+
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--background);color:var(--foreground);font:16px/1.6 var(--font-geist-sans),system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--font-hanken),system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance;color:var(--foreground)}
+h1{font-size:clamp(2.125rem,5.2vw,3.375rem);font-weight:800}
+h2{font-size:clamp(1.625rem,3.2vw,2.375rem);font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+h3{font-size:1.25rem;font-weight:700}
+p{margin:0}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.wrap.estreito{max-width:700px}
+.band{padding:clamp(52px,7vw,96px) 0}
+.eyebrow{font-family:var(--font-geist-sans),sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--mel-600);line-height:1.4}
+
+.top{position:sticky;top:0;z-index:5;background:var(--background);border-bottom:1px solid var(--border)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+.logo{display:block;height:52px;width:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:var(--radius-md);background:var(--primary);color:var(--primary-foreground);font-weight:600;font-size:1rem;text-decoration:none;box-shadow:var(--shadow-sm),var(--highlight-top);transition:background-color .15s var(--ease-standard),transform .15s var(--ease-standard)}
+.btn:hover{background:var(--primary-hover);transform:translateY(-1px)}
+.btn svg{width:18px;height:18px}
+.btn.peq{min-height:44px;padding:0 18px;font-size:14px}
+
+/* Topo: promessa, destaque de custo, botão e números */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 85% 20%,var(--cera-100) 0%,var(--background) 60%);padding:clamp(28px,5vw,72px) 0 clamp(48px,6vw,92px)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{margin-top:14px;text-transform:uppercase;font-size:clamp(2rem,4.3vw,3.125rem);line-height:1.08;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--mel-600)}
+.hero p.sub{text-wrap:pretty;font-size:1.125rem;margin:16px 0 20px;max-width:32em;color:var(--foreground-muted)}
+/* Oferta: cartão claro com selo em favo (é um presente, não um aviso) */
+.ofertas{display:grid;gap:10px;max-width:32em;margin-bottom:20px}
+.oferta{display:flex;gap:16px;align-items:center;padding:16px 20px 16px 16px;border-radius:var(--radius-xl);background:linear-gradient(135deg,var(--surface) 0%,var(--cera-100) 55%,var(--cera-200) 100%);color:var(--foreground);box-shadow:var(--shadow-xl),var(--highlight-top)}
+.selo{flex:none;position:relative;width:84px;height:94px;display:grid;place-items:center}
+.selo>svg{position:absolute;inset:0;width:100%;height:100%}
+.selo{margin:0 4px}
+.oferta>.ilus{flex:none;width:120px;height:98px;margin:0 -14px}
+.claro .ilus{--il-luz:var(--surface);--il-contorno:var(--mel-900)}
+.selo .fora{fill:var(--mel-600)}
+.selo span{position:relative;text-align:center;color:var(--cera-50);font:700 10px/1.15 var(--font-geist-sans),sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.selo b{display:block;font:800 1.625rem/1 var(--font-hanken),sans-serif;letter-spacing:-.02em;margin-bottom:3px}
+.oferta p{margin:0;font-size:15px;line-height:1.4;color:var(--foreground-muted)}
+.oferta strong{display:block;text-transform:uppercase;font:800 1.25rem/1.15 var(--font-hanken),sans-serif;letter-spacing:0;color:var(--foreground);margin-bottom:6px;text-wrap:balance}
+.oferta strong em{font-style:normal;color:var(--mel-600)}
+
+/* Ilustrações (desenhadas para esta página, com as cores do design system) */
+.ilus{display:block;overflow:visible;--il-luz:var(--surface);--il-contorno:var(--mel-900)}
+.dark .ilus{--il-luz:oklch(0.97 0.005 80);--il-contorno:oklch(0.93 0.02 78)}
+.il-bg{fill:var(--ambar-100)}
+.il-mel{fill:var(--mel-400)}
+.il-mel2{fill:var(--mel-600)}
+.il-escuro{fill:var(--mel-900)}
+.il-claro{fill:var(--il-luz)}
+.il-folha{fill:var(--folha-600)}
+.il-carmim{fill:var(--carmim-500)}
+.il-cera{fill:var(--cera-200)}
+.il-traco{stroke:var(--il-contorno);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.il-linha{fill:none;stroke:var(--il-contorno);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.il-favo{fill:none;stroke:var(--mel-400);stroke-width:1.5}
+.il-voo{fill:none;stroke:var(--mel-400);stroke-width:2;stroke-dasharray:3 7;stroke-linecap:round}
+.favos{position:absolute;right:-60px;top:-30px;width:min(520px,70vw);opacity:.14;pointer-events:none}
+.mapa-box{position:relative}
+.voo{position:absolute;z-index:2;right:-14px;top:-44px;width:150px;pointer-events:none}
+.hero .nota{font-size:14px;margin-top:12px;color:var(--foreground-subtle)}
+.confianca{list-style:none;margin:24px 0 0;padding:20px 0 0;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:14px 28px;border-top:1px solid var(--border)}
+.confianca li{display:flex;flex-direction:column;gap:4px}
+.confianca strong{font:800 1.75rem/1 var(--font-hanken),sans-serif;letter-spacing:-.02em;color:var(--mel-500);font-variant-numeric:tabular-nums;white-space:nowrap}
+.confianca span{font-size:13px;line-height:1.35;color:var(--foreground-muted)}
+.mapa{position:relative;margin:0;border-radius:var(--radius-xl);border:1px solid var(--border);box-shadow:var(--shadow-xl);overflow:hidden;background:var(--surface)}
+.quadro{position:relative;aspect-ratio:800/737}
+.mapa img{display:block;width:100%;height:100%;object-fit:cover}
+.chip{position:absolute;font:600 13px var(--font-geist-sans),sans-serif;padding:4px 10px;border-radius:var(--radius-sm);white-space:nowrap}
+.chip-apiario{left:51%;top:53.5%;transform:translateX(-50%);background:var(--midia-fundo);color:var(--preto);box-shadow:var(--shadow-md)}
+.mapa figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 16px;background:var(--surface);border-top:1px solid var(--border);color:var(--foreground);font-size:13px;font-weight:500}
+.mapa figcaption span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.mapa figcaption i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px var(--background)}
+.mapa figcaption small{margin-left:auto;font-size:12px;color:var(--foreground-muted)}
+
+/* Etapas: curtas, uma frase cada; a certificação (o objetivo) tem mais peso */
+.passos{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;counter-reset:p}
+.passos>li{counter-increment:p;display:grid;justify-items:center;align-content:start;text-align:center;grid-column:span 2;padding:28px 28px 30px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
+.passos>li:last-child{border:2px solid var(--mel-500);background:linear-gradient(160deg,var(--surface) 40%,var(--cera-100) 100%);box-shadow:var(--shadow-lg),var(--highlight-top)}
+.passos>li:nth-child(n+4){grid-column:span 3}
+.passos .ilus{width:184px;height:150px;margin-bottom:16px}
+.passos .tit::before{content:"Etapa " counter(p);display:inline-block;margin-bottom:8px;padding:3px 9px;border-radius:var(--radius-sm);background:var(--ambar-100);color:var(--mel-600);font:700 11px/1.4 var(--font-geist-sans),sans-serif;text-transform:uppercase;letter-spacing:.12em}
+.passos h3{text-transform:uppercase;font-size:1.3125rem;font-weight:800;letter-spacing:.01em;line-height:1.25}
+.passos p{max-width:28em;margin-top:12px;color:var(--foreground-muted);font-size:1.0625rem;line-height:1.55;text-wrap:balance}
+
+/* Formulário em 4 passos */
+.final{background:radial-gradient(100% 120% at 20% 0%,var(--cera-100) 0%,var(--background) 70%);scroll-margin-top:68px}
+.cab{text-align:center;margin-bottom:28px}
+.cab h2{margin-top:12px}
+.cab p.sub{margin-top:14px;color:var(--foreground-muted)}
+.form{border-radius:var(--radius-xl);padding:clamp(20px,4vw,32px);box-shadow:var(--shadow-xl),var(--highlight-top);scroll-margin-top:84px}
+.progresso{margin-bottom:22px}
+.progresso p{font-size:13px;font-weight:600;color:var(--foreground-muted);margin-bottom:8px}
+.barras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.barras i{height:6px;border-radius:var(--radius-sm);background:var(--prata-200)}
+.barras i.feito{background:var(--primary)}
+.form fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form legend{font:800 1.375rem/1.2 var(--font-hanken),sans-serif;letter-spacing:-.02em;margin-bottom:16px;padding:0}
+.form legend:focus{outline:none}
+.form legend small{display:block;font:400 14px var(--font-geist-sans),sans-serif;letter-spacing:0;color:var(--foreground-muted);margin-top:4px}
+.campo{display:grid;gap:6px;align-content:start}
+.campo.todo,.form fieldset>.todo,.indicado{grid-column:1/-1}
+.indicado{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.campo label,.campo .lbl{font-size:1rem;font-weight:600}
+.form input[type=text],.form input[type=tel],.form input[type=number],.form select{width:100%;height:52px;border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);padding:0 14px;font:17px var(--font-geist-sans),sans-serif;color:var(--foreground);transition:border-color .15s var(--ease-standard),box-shadow .15s var(--ease-standard)}
+.form input::placeholder{color:var(--foreground-subtle)}
+.form input:focus-visible,.form select:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-color:var(--ring)}
+.form .invalido{border-color:var(--alerta-700)!important;background:var(--alerta-100)!important}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.opcoes label{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);font-size:1rem;font-weight:500;cursor:pointer}
+.opcoes input{accent-color:var(--primary);width:18px;height:18px}
+.opcoes label:has(input:checked){border-color:var(--primary);background:var(--cera-100);box-shadow:inset 0 0 0 1px var(--primary)}
+.aceite{display:flex;gap:12px;align-items:center;min-height:44px;font-size:14px;color:var(--foreground-muted);cursor:pointer}
+.aceite input{accent-color:var(--primary);width:22px;height:22px;flex:none}
+.acoes{display:flex;gap:10px;margin-top:4px}
+.form .btn{width:100%;border:0;cursor:pointer;font-family:inherit;font-size:1.0625rem}
+.form .btn.sec{width:auto;flex:none;padding:0 20px;border:1px solid var(--border-strong);background:var(--surface);color:var(--foreground)}
+.form .btn.sec:hover{background:var(--cera-100)}
+.form .btn[disabled]{opacity:.6;cursor:wait}
+.aviso{font-size:13px;color:var(--foreground-muted);text-align:center}
+.erro-msg{color:var(--alerta-700);font-size:14px;font-weight:600}
+.erro-msg:empty{display:none}
+.oculto{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sucesso{text-align:center;padding:12px 4px}
+.sucesso .ok{width:64px;height:64px;border-radius:50%;background:var(--status-aprovado-bg);color:var(--status-aprovado-fg);display:grid;place-items:center;margin:0 auto 16px}
+.sucesso h3{font-size:1.5rem}
+.sucesso p{color:var(--foreground-muted);font-size:1rem;margin:10px auto 22px;max-width:28em}
+.btn.zap{background:var(--folha-600)}
+.btn.zap:hover{background:var(--folha-700)}
+
+/* Benefícios: o principal (certificação sem custo) é maior e elevado */
+.beneficios{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;margin-top:36px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-sm)}
+.card p{margin-top:8px;color:var(--foreground-muted);font-size:1rem;line-height:1.55}
+.beneficios .card:first-child{grid-row:span 2;padding:32px;box-shadow:var(--shadow-lg),var(--highlight-top);border-radius:var(--radius-xl);display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(160deg,var(--surface) 40%,var(--cera-100) 100%)}
+.beneficios .card:first-child h3{font-size:clamp(1.5rem,2.6vw,2rem)}
+.beneficios .card:first-child p{max-width:26em}
+.beneficios .card .ilus{width:120px;height:98px;margin-bottom:14px}
+.beneficios .card .cena{width:100%;height:auto;max-width:440px;align-self:center;margin:0 0 auto}
+.beneficios .card:first-child .itens-titulo{max-width:none;margin-top:22px;padding-top:18px;border-top:1px solid var(--border);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--foreground-subtle)}
+.itens{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px 20px}
+.itens li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--foreground)}
+.itens svg{flex:none;width:18px;height:18px;color:var(--mel-600)}
+
+/* Sobre: nota curta antes do rodapé */
+.sobre{background:var(--cera-100);padding:clamp(40px,5vw,64px) 0;text-align:center}
+.sobre h2{font-size:clamp(1.5rem,2.8vw,2rem)}
+.sobre p{margin-top:16px;color:var(--foreground-muted);text-wrap:pretty}
+
+footer{font-size:13px;color:var(--foreground-muted);border-top:1px solid var(--border)}
+footer .wrap{padding-top:22px;padding-bottom:22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+footer .logo{height:40px}
+
+/* Movimento (design system: sutil, só transform e opacity, sem bouncy; a cascata roda uma única vez) */
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pulso{0%{opacity:.9;transform:scale(.4)}70%,100%{opacity:0;transform:scale(2.6)}}
+.hero .texto>*{animation:entra .6s var(--ease-out-expo) both}
+.hero .texto>:nth-child(2){animation-delay:.07s}
+.hero .texto>:nth-child(3){animation-delay:.14s}
+.hero .texto>:nth-child(4){animation-delay:.21s}
+.hero .texto>:nth-child(5){animation-delay:.28s}
+.hero .texto>:nth-child(6){animation-delay:.35s}
+.hero .texto>:nth-child(7){animation-delay:.42s}
+@keyframes chega{from{opacity:0;transform:translate(70px,-40px) rotate(10deg)}to{opacity:1;transform:none}}
+.voo{animation:chega 1.8s .5s var(--ease-out-expo) both}
+.mapa{animation:entra .9s .15s var(--ease-out-expo) both}
+.pulso{position:absolute;left:51.1%;top:51.6%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2px solid oklch(0.85 0.1 70);opacity:0;pointer-events:none;animation:pulso 2.8s var(--ease-out-expo) 1.4s infinite}
+.js .rev{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease-out-expo),transform .6s var(--ease-out-expo);transition-delay:calc(var(--i,0)*70ms)}
+.js .rev.vis{opacity:1;transform:none}
+.top{transition:box-shadow .2s var(--ease-standard)}
+.top.rolou{box-shadow:var(--shadow-md)}
+.form fieldset:not([hidden]){animation:entra .35s var(--ease-out-expo) both}
+.sucesso:not([hidden]) .ok{animation:entra .5s var(--ease-out-expo) both}
+.sucesso:not([hidden]) h3,.sucesso:not([hidden]) p,.sucesso:not([hidden]) .btn{animation:entra .5s .12s var(--ease-out-expo) both}
+@media(hover:hover){
+  .card{transition:transform .2s var(--ease-standard),box-shadow .2s var(--ease-standard)}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg),var(--highlight-top)}
+  .btn:active{transform:translateY(0)}
+}
+
+/* Links de privacidade */
+.aceite a,.aviso a,footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.aceite a:hover,.aviso a:hover,footer a:hover{color:var(--foreground)}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+
+/* Barra fixa de cadastro: só no celular, some quando o formulário ou o rodapé aparece */
+.barra-fixa{display:none;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px max(5vw,18px) calc(10px + env(safe-area-inset-bottom));background:var(--background);border-top:1px solid var(--border);transform:translateY(100%);visibility:hidden;transition:transform .25s var(--ease-out-expo),visibility 0s linear .25s}
+.barra-fixa.visivel{transform:none;visibility:visible;transition-delay:0s}
+.barra-fixa .btn{width:100%}
+
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .mapa-box{max-width:480px;width:100%;justify-self:center}
+  .voo{right:-10px;top:-40px;width:120px}
+  .beneficios{grid-template-columns:minmax(0,1fr);gap:14px}
+  .beneficios .card:first-child{grid-row:auto;padding:22px}
+  .beneficios .card:first-child h3{font-size:1.5rem;margin-top:14px}
+  .beneficios .card:not(:first-child){display:block;padding:20px;text-align:center}
+  .beneficios .card:not(:first-child) .ilus{margin:0 auto 12px}
+}
+@media(max-width:1000px){
+  .passos{grid-template-columns:minmax(0,1fr);gap:10px;max-width:620px}
+  .passos>li,.passos>li:nth-child(n+4){grid-column:auto;grid-template-columns:84px minmax(0,1fr);column-gap:14px;justify-items:start;align-items:center;align-content:center;text-align:left;padding:14px 16px 14px 12px}
+  .passos .ilus{width:84px;height:68px;margin:0;grid-column:1;grid-row:1}
+  .passos .tit{grid-column:2}
+  .passos h3{font-size:1.0625rem}
+  .passos p{grid-column:1/-1;justify-self:start;max-width:none;text-wrap:pretty}
+  .passos .tit::before{margin-bottom:6px}
+  .passos p{margin-top:10px;font-size:1rem}
+}
+@media(max-width:600px){
+  .top .btn{display:none}
+  .barra-fixa{display:block}
+  .logo{height:46px}
+  .hero .btn{width:100%}
+  .oferta{gap:12px;padding:14px}
+  .selo{width:72px;height:81px}
+  .oferta>.ilus{width:104px;height:85px;margin:0 -12px}
+  .selo b{font-size:1.375rem}
+
+  .oferta strong{font-size:1.0625rem}
+  .oferta p{font-size:14px}
+  .confianca{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .confianca strong{font-size:clamp(1.25rem,6.2vw,1.625rem)}
+  .form fieldset,.indicado{grid-template-columns:minmax(0,1fr)}
+  .form .btn.sec{padding:0 16px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rev{opacity:1;transform:none}
+  .pulso{display:none}
+  *,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important}
+}
+
+/* ---------- Página curta de cadastro ---------- */
+.curta .band{padding:clamp(36px,5vw,64px) 0}
+.curta .hero{padding:clamp(22px,4vw,56px) 0 clamp(36px,5vw,72px)}
+.curta .hero .wrap{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);grid-template-areas:"topo form" "base form";column-gap:clamp(28px,5vw,64px);row-gap:0;align-items:start}
+.curta .topo-t{grid-area:topo;align-self:end}
+.curta .base-t{grid-area:base;align-self:start}
+.curta .cartao{grid-area:form;align-self:center}
+.curta .topo-t>*{animation:entra .6s var(--ease-out-expo) both}
+.curta .topo-t>:nth-child(2){animation-delay:.07s}
+.curta .topo-t>:nth-child(3){animation-delay:.14s}
+.curta .topo-t>:nth-child(4){animation-delay:.21s}
+.curta .cartao{animation:entra .7s .12s var(--ease-out-expo) both}
+.vantagens{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px;max-width:34em}
+.vantagens li{display:flex;gap:14px;align-items:flex-start}
+.vantagens .ic{flex:none;width:44px;height:44px;border-radius:var(--radius-md);background:var(--ambar-100);color:var(--mel-600);display:grid;place-items:center}
+.vantagens .ic svg{width:22px;height:22px}
+.vantagens strong{display:block;font:700 1.125rem/1.3 var(--font-hanken),system-ui,sans-serif;color:var(--foreground)}
+.vantagens div span{display:block;margin-top:2px;color:var(--foreground-muted);font-size:15px;line-height:1.45}
+.curta .confianca{margin-top:28px}
+.curta .cab-form{text-align:center;margin-bottom:20px}
+.curta .titulo-form{margin-top:8px;font-size:clamp(1.5rem,3vw,1.875rem);text-transform:none;letter-spacing:-.02em}
+.curta .cab-form p.sub{margin-top:8px;color:var(--foreground-muted);font-size:15px}
+.tres{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:t}
+.tres li{counter-increment:t;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;box-shadow:var(--shadow-sm)}
+.tres li::before{content:counter(t);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ambar-100);color:var(--mel-600);font:800 1rem var(--font-hanken),sans-serif;margin-bottom:12px}
+.tres h3{font-size:1.125rem}
+.tres p{margin-top:6px;color:var(--foreground-muted);font-size:1rem;line-height:1.55}
+@media(max-width:860px){
+  .curta .hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"topo" "form" "base";row-gap:26px}
+  .curta .topo-t,.curta .base-t,.curta .cartao{align-self:auto}
+  .curta .confianca{margin-top:0}
+  .tres{grid-template-columns:minmax(0,1fr);gap:10px}
+}
+.sucesso:focus{outline:none}
+.sucesso .aviso{margin:12px 0 0}
+.btn.zap{text-align:center;padding:0 18px}
+.btn.zap svg{flex:none}
+@media(max-width:600px){
+  .logo{height:46px}
+  .curta .hero .wrap{row-gap:22px}
+  .form .btn.zap{font-size:1rem;padding:0 12px;gap:8px;white-space:nowrap}
+  .vantagens{gap:10px;margin-top:18px}
+  .vantagens div span{display:none}
+  .vantagens strong{font-size:1.0625rem}
+  .curta .topo-t .sub{font-size:1rem;margin:12px 0 0}
+  .vantagens .ic{width:40px;height:40px}
+  .confianca{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .confianca strong{font-size:clamp(1.25rem,6.2vw,1.625rem)}
+  .form fieldset,.indicado{grid-template-columns:minmax(0,1fr)}
+  .form .btn.sec{padding:0 16px}
+}
+</style>
+</head>
+<body class="curta">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="abelha" viewBox="0 0 64 52">
+    <ellipse class="il-claro il-traco" cx="27" cy="15" rx="9" ry="13" transform="rotate(-24 27 15)"/>
+    <ellipse class="il-claro il-traco" cx="42" cy="15" rx="8" ry="12" transform="rotate(24 42 15)"/>
+    <ellipse class="il-mel il-traco" cx="34" cy="33" rx="19" ry="13"/>
+    <path class="il-escuro" d="M28 21c-4 6-4 18 0 24l6 1c-4-7-4-19 0-26zM40 21c-3 6-3 18 0 24l5-2c-3-5-3-15 0-20z"/>
+    <circle class="il-escuro il-traco" cx="14" cy="32" r="9"/>
+    <circle class="il-claro" cx="11.5" cy="29.5" r="2.2"/>
+    <path class="il-linha" d="M10 24C8 18 5 17 3 18M17 23c1-6-1-9-4-10M53 33h6"/>
+  </symbol>
+</svg>
+
+<header class="top dark">
+  <div class="wrap">
+    <a href="#inicio" aria-label="Apidouro, início"><img class="logo" src="../img/logo.png" width="168" height="109" alt="Apidouro"></a>
+  </div>
+</header>
+
+<main>
+<section class="hero dark" id="inicio">
+  <div class="wrap">
+    <div class="topo-t">
+      <p class="eyebrow">Projeto de Mel Orgânico</p>
+      <h1>Venda o seu mel por um <em>valor maior</em>.</h1>
+      <p class="sub">Entre no projeto de mel Orgânico da Apidouro. Você cuida das abelhas, a gente cuida do resto.</p>
+      <ul class="vantagens">
+        <li>
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <div><strong>Certificação Orgânica sem custo</strong><span>Taxa, papelada e visitas ficam por conta da Apidouro.</span></div>
+        </li>
+        <li>
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div><strong>Relatório ApiAtlas de brinde</strong><span>A análise dos seus apiários, com raios de 3 km e 6 km.</span></div>
+        </li>
+        <li>
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span>
+          <div><strong>Pagamento à vista</strong><span>A Apidouro paga o seu mel à vista, sem parcelamento.</span></div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="form claro cartao" id="cadastro">
+      <form id="form-cadastro" novalidate>
+        <div class="cab-form">
+          <svg class="ilus" style="width:52px;height:42px;margin:0 auto 8px" aria-hidden="true"><use href="#abelha"/></svg>
+          <p class="eyebrow">Cadastro</p>
+          <h2 class="titulo-form">Faça o seu cadastro</h2>
+          <p class="sub">4 passos curtos, em menos de 2 minutos.</p>
+        </div>
+        <div class="progresso">
+          <p id="f-passo" aria-live="polite">Passo 1 de 4</p>
+          <div class="barras" aria-hidden="true"><i class="feito"></i><i></i><i></i><i></i></div>
+        </div>
+
+        <fieldset class="passo">
+          <legend tabindex="-1">Seus dados</legend>
+          <div class="campo todo"><label for="f-nome">Nome completo</label><input type="text" id="f-nome" name="nome" autocomplete="name" required></div>
+          <div class="campo todo"><label for="f-whats">WhatsApp com DDD</label><input type="tel" id="f-whats" name="whatsapp" inputmode="tel" autocomplete="tel-national" placeholder="(17) 99123-4567" required></div>
+          <p class="erro-msg todo" role="alert"></p>
+          <div class="acoes todo">
+            <button type="submit" class="btn">Próximo
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          </div>
+          <p class="aviso todo">Ao tocar em Próximo, você autoriza a Apidouro a falar com você pelo WhatsApp sobre o projeto. <a href="../privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></p>
+        </fieldset>
+
+        <fieldset class="passo" hidden>
+          <legend tabindex="-1">Onde você está</legend>
+          <div class="campo"><label for="f-cidade">Cidade</label><input type="text" id="f-cidade" name="cidade" autocomplete="address-level2" required></div>
+          <div class="campo"><label for="f-uf">Estado</label>
+            <select id="f-uf" name="estado" autocomplete="address-level1" required>
+              <option value="">Selecione</option>
+              <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option>
+            </select></div>
+          <div class="campo todo"><label for="f-end">Endereço</label><input type="text" id="f-end" name="endereco" autocomplete="street-address" placeholder="Rua, número, bairro ou zona rural" required></div>
+          <p class="erro-msg todo" role="alert"></p>
+          <div class="acoes todo">
+            <button type="button" class="btn sec voltar-passo">Voltar</button>
+            <button type="submit" class="btn">Próximo
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="passo" hidden>
+          <legend tabindex="-1">Sua produção</legend>
+          <div class="campo"><label for="f-api">Quantos apiários?</label><input type="number" id="f-api" name="apiarios" inputmode="numeric" min="1" step="1" required></div>
+          <div class="campo"><label for="f-col">Quantas colmeias?</label><input type="number" id="f-col" name="colmeias" inputmode="numeric" min="1" step="1" required></div>
+          <div class="campo todo"><span class="lbl" id="l-org">Já tem projeto Orgânico com outra empresa?</span>
+            <div class="opcoes" role="radiogroup" aria-labelledby="l-org">
+              <label><input type="radio" name="organico" value="Sim" required> Sim</label>
+              <label><input type="radio" name="organico" value="Não"> Não</label>
+              <label><input type="radio" name="organico" value="Em processo de certificação"> Em processo de certificação</label>
+            </div></div>
+          <p class="erro-msg todo" role="alert"></p>
+          <div class="acoes todo">
+            <button type="button" class="btn sec voltar-passo">Voltar</button>
+            <button type="submit" class="btn">Próximo
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="passo" hidden>
+          <legend tabindex="-1">Indique um amigo <small>Opcional. Conhece outro apicultor que pode participar?</small></legend>
+          <div class="campo todo">
+            <div class="opcoes" role="radiogroup" aria-label="Quer indicar um amigo?">
+              <label><input type="radio" name="indicar" value="Sim"> Sim, quero indicar</label>
+              <label><input type="radio" name="indicar" value="Não"> Agora não</label>
+            </div></div>
+          <div class="indicado" id="f-indicado" hidden>
+            <div class="campo"><label for="f-ind-nome">Nome do amigo</label><input type="text" id="f-ind-nome" name="indicadoNome"></div>
+            <div class="campo"><label for="f-ind-whats">WhatsApp do amigo</label><input type="tel" id="f-ind-whats" name="indicadoWhatsapp" inputmode="tel" placeholder="(17) 99123-4567"></div>
+          </div>
+          <label class="aceite todo"><input type="checkbox" id="f-lgpd" name="autorizacao" required><span>Autorizo a Apidouro a usar os meus dados para entrar em contato sobre o projeto de mel Orgânico, conforme a <a href="../privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
+          <p class="erro-msg todo" role="alert"></p>
+          <div class="acoes todo">
+            <button type="button" class="btn sec voltar-passo">Voltar</button>
+            <button type="submit" class="btn" id="f-enviar">Finalizar
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+          </div>
+        </fieldset>
+
+        <div class="oculto" aria-hidden="true"><label>Site <input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
+      </form>
+
+      <div class="sucesso" id="f-sucesso" hidden tabindex="-1">
+        <div class="ok"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h3>Quase lá, <span id="f-nome-ok"></span>! Falta enviar a mensagem</h3>
+        <p>O seu cadastro foi recebido. Toque no botão e depois em <strong>enviar</strong> no WhatsApp. É por lá que a nossa equipe tira as suas dúvidas e passa os próximos passos.</p>
+        <a class="btn zap" id="f-zap" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          Enviar mensagem no WhatsApp</a>
+        <p class="aviso">O WhatsApp abre com a mensagem pronta. É só enviar.</p>
+      </div>
+    </div>
+
+    <div class="base-t">
+      <ul class="confianca" aria-label="A Apidouro em números">
+        <li><strong>1985</strong><span>fundação da Apidouro</span></li>
+        <li><strong>+180 mil</strong><span>colmeias certificadas</span></li>
+        <li><strong>+600</strong><span>apicultores parceiros</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">Como funciona</p>
+    <h2 style="margin-top:12px">Três passos até a certificação</h2>
+    <ol class="tres">
+      <li>
+        <h3>Faça o seu cadastro</h3>
+        <p>Responda o formulário acima, com os seus dados e os da sua produção.</p>
+      </li>
+      <li>
+        <h3>Converse com a nossa equipe</h3>
+        <p>Ao finalizar, toque no botão e fale com a gente pelo WhatsApp para tirar dúvidas.</p>
+      </li>
+      <li>
+        <h3>Relatório e certificação</h3>
+        <p>Você recebe de graça o relatório ApiAtlas, e a Apidouro cuida da certificação Orgânica, sem custo.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer class="dark">
+  <div class="wrap">
+    <img class="logo" src="../img/logo.png" width="168" height="109" alt="Apidouro">
+    <span>Bebedouro (SP) · Desde 1985 · Projeto de Mel Orgânico · <a href="../privacidade.html">Política de privacidade</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  // URL do app da Web do Google Apps Script (o mesmo formulário da página principal).
+  const URL_APP_WEB = 'https://script.google.com/macros/s/AKfycbxe6lk7dvaAhan36lgNdhTtjBGSyo8zwXxE9KephPn9YiHM_RtLaKh3QLcbx84-w5ns1w/exec';
+  // WhatsApp da equipe: 55 + DDD + número, só dígitos. Para trocar o número, mude só esta linha.
+  const WHATSAPP_EQUIPE = '5517992445813';
+
+  const form = document.getElementById('form-cadastro');
+  const enviar = document.getElementById('f-enviar');
+  const sucesso = document.getElementById('f-sucesso');
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // origem do cadastro: lê ?origem=nome-do-video (ou utm_source/utm_campaign/utm_content) e guarda na sessão
+  const origemDoLink = () => {
+    const p = new URLSearchParams(location.search);
+    const o = (p.get('origem') || [p.get('utm_source'), p.get('utm_campaign'), p.get('utm_content')].filter(Boolean).join(' / ')).trim().slice(0, 80);
+    try { if (o) sessionStorage.setItem('origem', o); else return 'Página curta' + (sessionStorage.getItem('origem') ? ' · ' + sessionStorage.getItem('origem') : ''); } catch (e) {}
+    return o ? 'Página curta · ' + o : 'Página curta';
+  };
+  origemDoLink();
+
+  // máscara de telefone: (17) 99123-4567
+  const mascara = v => {
+    const d = v.replace(/\D/g, '').slice(0, 11);
+    if (d.length <= 2) return d.length ? '(' + d : '';
+    if (d.length <= 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    if (d.length <= 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+    return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+  };
+  for (const id of ['f-whats', 'f-ind-whats']) {
+    const el = document.getElementById(id);
+    el.addEventListener('input', () => { el.value = mascara(el.value); });
+  }
+  const telValido = v => { const n = v.replace(/\D/g, '').length; return n === 10 || n === 11; };
+
+  // sombra no topo ao rolar
+  const topo = document.querySelector('.top');
+  const rolou = () => topo.classList.toggle('rolou', scrollY > 8);
+  rolou(); addEventListener('scroll', rolou, { passive: true });
+
+  // ---------- formulário em 4 passos ----------
+  const passos = [...form.querySelectorAll('fieldset.passo')];
+  const barras = [...form.querySelectorAll('.barras i')];
+  const rotulo = document.getElementById('f-passo');
+  let atual = 0;
+
+  const irPara = n => {
+    atual = n;
+    passos.forEach((p, i) => { p.hidden = i !== n; p.querySelector('.erro-msg').textContent = ''; });
+    barras.forEach((b, i) => b.classList.toggle('feito', i <= n));
+    rotulo.textContent = 'Passo ' + (n + 1) + ' de ' + passos.length;
+    passos[n].querySelector('legend').focus({ preventScroll: true });
+    const caixa = form.closest('.form');
+    if (caixa.getBoundingClientRect().top < 68) caixa.scrollIntoView({ behavior: reduz ? 'auto' : 'smooth', block: 'start' });
+  };
+
+  const ler = () => {
+    const f = new FormData(form);
+    const t = k => (f.get(k) || '').trim();
+    return {
+      nome: t('nome'), whatsapp: t('whatsapp'), cidade: t('cidade'), estado: t('estado'),
+      endereco: t('endereco'), apiarios: t('apiarios'), colmeias: t('colmeias'), organico: t('organico'),
+      indicadoNome: t('indicadoNome'), indicadoWhatsapp: t('indicadoWhatsapp'),
+      autorizacao: document.getElementById('f-lgpd').checked, site: t('site')
+    };
+  };
+
+  // devolve a lista do que falta no passo n e marca os campos
+  const falta = (n, d) => {
+    const lista = [];
+    const marca = (id, msg) => { document.getElementById(id).classList.add('invalido'); lista.push(msg); };
+    if (n === 0) {
+      if (!d.nome) marca('f-nome', 'nome');
+      if (!telValido(d.whatsapp)) marca('f-whats', 'WhatsApp com DDD');
+    } else if (n === 1) {
+      if (!d.cidade) marca('f-cidade', 'cidade');
+      if (!d.estado) marca('f-uf', 'estado');
+      if (!d.endereco) marca('f-end', 'endereço');
+    } else if (n === 2) {
+      if (!(Number(d.apiarios) >= 1)) marca('f-api', 'número de apiários');
+      if (!(Number(d.colmeias) >= 1)) marca('f-col', 'número de colmeias');
+      if (!d.organico) lista.push('se já tem projeto Orgânico');
+    } else {
+      if (d.indicadoWhatsapp && !telValido(d.indicadoWhatsapp)) marca('f-ind-whats', 'WhatsApp do amigo com DDD');
+      if (!d.autorizacao) lista.push('a autorização');
+    }
+    return lista;
+  };
+
+  // o nome e o WhatsApp são salvos já no passo 1, para a equipe poder chamar quem não terminar
+  const idCadastro = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+  let contatoSalvo = '';
+  const salvarContato = d => {
+    const chave = d.nome + '|' + d.whatsapp;
+    if (chave === contatoSalvo) return;
+    contatoSalvo = chave;
+    fetch(URL_APP_WEB, {
+      method: 'POST', keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ etapa: 'contato', id: idCadastro, nome: d.nome, whatsapp: d.whatsapp, site: d.site, origem: origemDoLink() })
+    }).catch(() => { contatoSalvo = ''; });
+  };
+
+  // botão final: abre a conversa com a equipe, com a mensagem já escrita
+  const linkWhatsapp = (nome, cidade) => {
+    const msg = 'Olá! Sou ' + nome + ', de ' + cidade + '. Acabei de me cadastrar no projeto de mel Orgânico da Apidouro. Quais são os próximos passos?';
+    return 'https://wa.me/' + WHATSAPP_EQUIPE + '?text=' + encodeURIComponent(msg);
+  };
+
+  form.addEventListener('input', e => e.target.classList && e.target.classList.remove('invalido'));
+  form.addEventListener('change', e => {
+    if (e.target.name !== 'indicar') return;
+    const sim = e.target.value === 'Sim';
+    document.getElementById('f-indicado').hidden = !sim;
+    if (!sim) for (const id of ['f-ind-nome', 'f-ind-whats']) { const el = document.getElementById(id); el.value = ''; el.classList.remove('invalido'); }
+  });
+  for (const b of form.querySelectorAll('.voltar-passo')) b.addEventListener('click', () => irPara(atual - 1));
+
+  // "Próximo", "Finalizar" e a tecla Enter passam por aqui
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    for (const el of form.querySelectorAll('.invalido')) el.classList.remove('invalido');
+    const d = ler();
+
+    // confere o passo atual (e, no fim, os anteriores também)
+    for (let n = atual < passos.length - 1 ? atual : 0; n <= atual; n++) {
+      const faltando = falta(n, d);
+      if (!faltando.length) continue;
+      if (n !== atual) irPara(n);
+      passos[n].querySelector('.erro-msg').textContent = 'Confira: ' + faltando.join(', ') + '.';
+      const primeiro = passos[n].querySelector('.invalido');
+      if (primeiro) primeiro.focus();
+      return;
+    }
+
+    if (atual === 0) salvarContato(d);
+    if (atual < passos.length - 1) { irPara(atual + 1); return; }
+
+    const erro = passos[atual].querySelector('.erro-msg');
+    erro.textContent = '';
+    enviar.disabled = true;
+    enviar.firstChild.textContent = 'Enviando... ';
+    try {
+      const r = await fetch(URL_APP_WEB, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ etapa: 'completo', id: idCadastro, ...d, origem: origemDoLink() })
+      });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.erro || 'erro');
+      document.getElementById('f-nome-ok').textContent = d.nome.split(/\s+/)[0];
+      document.getElementById('f-zap').href = linkWhatsapp(d.nome, d.cidade);
+      form.hidden = true;
+      sucesso.hidden = false;
+      sucesso.focus();
+      sucesso.scrollIntoView({ behavior: reduz ? 'auto' : 'smooth', block: 'center' });
+    } catch (err) {
+      erro.textContent = 'Não conseguimos enviar agora. Verifique a internet e tente de novo.';
+      enviar.disabled = false;
+      enviar.firstChild.textContent = 'Finalizar ';
+    }
+  });
+}
+</script>
+</body>
+</html>
